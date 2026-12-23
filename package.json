@@ -1,0 +1,92 @@
+{
+  "name": "dsnet-proxy",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Route DeepSeek Harness Host and child-process outbound HTTP(S) requests through an HTTP or SOCKS5 proxy by domain or IP rules.",
+  "type": "module",
+  "main": "index.js",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./icon": "./icon.svg",
+    "./locale/*.json": "./locale/*.json",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "src",
+    "cordis.patch.yml",
+    "locale",
+    "docs",
+    "icon.svg",
+    "README.md"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": []
+    }
+  },
+  "dshGo": {
+    "v": 1,
+    "title": {
+      "zh": "DSNet 代理",
+      "en": "DSNet Proxy"
+    },
+    "icon": "globe",
+    "wants": [],
+    "contributes": {
+      "panels": [
+        {
+          "id": "proxy-config",
+          "title": {
+            "zh": "DSNet 代理",
+            "en": "DSNet Proxy"
+          },
+          "icon": "globe",
+          "placement": [
+            "features"
+          ]
+        }
+      ],
+      "settings.items": [
+        {
+          "id": "proxy-settings",
+          "group": "plugins",
+          "kind": "panel",
+          "label": {
+            "zh": "DSNet 代理",
+            "en": "DSNet Proxy"
+          },
+          "subtitle": {
+            "zh": "代理服务器与代理域名",
+            "en": "Proxy server & domains"
+          },
+          "icon": "globe",
+          "panel": "proxy-config"
+        }
+      ]
+    }
+  },
+  "engines": {
+    "dsh": "^0.3.0-rc.2"
+  },
+  "peerDependencies": {
+    "@deepseek-ai/schemastery": "^3.20.1",
+    "undici": "^8.12.4"
+  },
+  "peerDependenciesMeta": {
+    "@deepseek-ai/schemastery": {
+      "optional": true
+    },
+    "undici": {
+      "optional": true
+    }
+  },
+  "license": "MIT"
+}

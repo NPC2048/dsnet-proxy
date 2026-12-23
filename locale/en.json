@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "DSNet proxy routing",
+    "description": "Routes DeepSeek Harness Host-process and spawned-subprocess outbound HTTP(S) requests through named HTTP or SOCKS5 proxies by domain or IP rules. The Web settings page and the dsh-go “DSNet Proxy” panel show and edit the proxied domains and the default proxy endpoint's URL, username, and password; credentials live in the DSH credential store, and changes apply in place without disturbing running child processes. proxies, defaultProxy, and rules can still be written by hand in the dsnet-proxy row of the profile's cordis.patch.yml (IP rules and per-rule proxy choices are YAML-only). Matching requests use the selected proxy, unmatched requests go direct, and loopback stays direct. Host coverage is undici/fetch and node:http/https requests without an explicit agent; subprocesses receive standard proxy env vars pointing at a loopback filtering proxy that applies the same rules. Workflow code, WebSockets, SSH, and non-HTTP protocols are not covered."
+  }
+}

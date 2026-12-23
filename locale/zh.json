@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "DSNet 代理路由",
+    "description": "按域名或 IP 规则，把 DeepSeek Harness 的 Host 进程及子进程的出站 HTTP(S) 请求分流到具名 HTTP 或 SOCKS5 代理。在 Web 设置页或 dsh-go 的“DSNet 代理”面板里可以查看和增删走代理的域名，并配置默认代理服务器的 URL、用户名和密码；用户名和密码存放在 DSH 凭据库，保存后原地生效，不中断已运行的子进程。仍可在 profile 的 cordis.patch.yml 的 dsnet-proxy 行中手写 proxies、defaultProxy 和 rules（IP 规则与每条规则指定不同代理只能用 YAML 配置）。命中走所选代理，未命中直连，回环地址强制直连；Host 侧覆盖 undici/fetch 与未显式指定 agent 的 node:http/https；子进程通过指向本地过滤代理的标准代理环境变量按同一规则分流；工作流代码、WebSocket、SSH 等不覆盖。"
+  }
+}
